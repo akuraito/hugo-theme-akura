@@ -289,14 +289,22 @@ hugo --source exampleSite -d public --cleanDestinationDir   # 生产构建
 > `public`，就会出现「某些页面引用 `/css/akura.css` 但文件不存在」而丢样式的情况。预览时加 `--renderToMemory`
 > 只渲染到内存即可避免。主题现在无论开发还是生产都给 CSS/JS 打指纹，也能挡住这类混写。
 
-## 持续集成与演示站部署
+## 部署演示站（Cloudflare Workers）
 
-- `.github/workflows/build.yml`：每次 push 与 PR 都用 Hugo 构建 `exampleSite`，并开启
-  `--printI18nWarnings --printUnusedTemplates --printPathWarnings --panicOnWarning`；
+演示站是 Hugo 构建出的纯静态站点，用 Cloudflare Workers 的静态资源托管，仓库根目录的 `wrangler.toml` 已经配好：
+
+```bash
+hugo --source exampleSite -d public --cleanDestinationDir --minify   # 构建到 exampleSite/public
+npx wrangler deploy                                                 # 上传静态资源
+```
+
+- `[assets] directory = "./exampleSite/public/"`：Hugo 的输出目录（已被 `.gitignore` 忽略，部署前必须先构建）。
+- `not_found_handling = "404-page"`：未命中的路径返回 Hugo 生成的 `404.html`；`html_handling = "auto-trailing-slash"` 让 `/about/index.html` 以 `/about/` 提供，和 Hugo 的 URL 风格一致。
+- 自定义域名在 Cloudflare 控制台 Workers → 该 Worker → Settings → Domains & Routes 绑定。`exampleSite/hugo.toml` 的 `baseURL` **必须**与它一致，否则 CSS / JS 的绝对路径会指向错误的域名。
+- 想改用 Cloudflare 的 Git 集成（Workers Builds）自动部署：构建命令填 `hugo --source exampleSite -d public --minify`，输出目录填 `exampleSite/public`。构建镜像里是否自带 Hugo 需要自行确认（官方框架列表中没有 Hugo），没有的话要在构建命令前先安装，或者继续用本地 `wrangler deploy`。
+- `.github/workflows/build.yml` 只做构建检查、不负责部署：每次 push / PR 用
+  `--printI18nWarnings --printUnusedTemplates --printPathWarnings --panicOnWarning` 跑一次 Hugo 构建，
   缺翻译、未使用模板或坏路径会直接让 CI 失败。
-- `.github/workflows/deploy.yml`：push 到 `main` 时构建演示站并发布到 GitHub Pages。
-  仓库 Settings → Pages → Source 选「GitHub Actions」即可，演示地址 <https://hugo-theme-akura.akurai.to>。
-- `exampleSite/hugo.toml` 的 `baseURL` 已指向该 Pages 地址；fork 后要改成自己的地址（或在 workflow 里覆盖 `--baseURL`）。
 
 ## 目录结构
 
@@ -304,10 +312,10 @@ hugo --source exampleSite -d public --cleanDestinationDir   # 生产构建
 hugo-theme-akura/
 ├── theme.toml                     # 主题元数据
 ├── hugo.toml                      # 主题级默认值（最低 Hugo 版本、日期与每页条数默认值）
+├── wrangler.toml                  # Cloudflare Workers 部署配置（演示站静态资源）
 ├── LICENSE
-├── CHANGELOG.md                   # 版本记录（v1.0.0 release notes）
 ├── images/                        # README 截图（screenshot / screenshot-mobile）
-├── .github/workflows/             # build.yml（构建检查）/ deploy.yml（Pages 部署）
+├── .github/workflows/             # build.yml（构建检查）
 ├── archetypes/                    # default / message
 ├── assets/
 │   ├── css/app.css                # 外壳、列表、导航、about、文章、分页、标签

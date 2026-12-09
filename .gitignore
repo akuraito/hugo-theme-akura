@@ -8,6 +8,9 @@ exampleSite/public/
 exampleSite/resources/
 exampleSite/.hugo_build.lock
 
+# Cloudflare Wrangler
+.wrangler/
+
 # Editor / OS
 .DS_Store
 Thumbs.db

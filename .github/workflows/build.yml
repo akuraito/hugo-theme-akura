@@ -1,0 +1,40 @@
+name: build
+
+# This workflow only verifies that the theme still builds the example site.
+# Deployment of the demo is handled by Cloudflare Workers (see wrangler.toml).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  example-site:
+    name: Build the example site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.171.1'
+
+      # --panicOnWarning turns any warning into a build failure, so a missing
+      # translation, an unused template or a broken path breaks CI instead of
+      # slipping into a release.
+      - name: Build
+        run: >
+          hugo --source exampleSite --destination public --cleanDestinationDir
+          --printI18nWarnings --printUnusedTemplates --printPathWarnings
+          --panicOnWarning
+
+      - name: Build (minified)
+        run: >
+          hugo --source exampleSite --destination public --cleanDestinationDir --minify

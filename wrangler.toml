@@ -1,0 +1,18 @@
+# Cloudflare Workers（静态资源）部署配置，只服务于 exampleSite 演示站。
+#
+# 构建：hugo --source exampleSite --destination public --minify
+# 部署：npx wrangler deploy
+#
+# 自定义域名在 Cloudflare 控制台 Workers → 该 Worker → Settings → Domains & Routes 里绑定，
+# 域名必须与 exampleSite/hugo.toml 的 baseURL 一致，否则 CSS / JS 的绝对路径会指向错误的域名。
+
+name = "hugo-theme-akura"
+compatibility_date = "2026-12-09"
+
+[assets]
+# Hugo 的输出目录；它已被 .gitignore 忽略，部署前需要先构建一次。
+directory = "./exampleSite/public/"
+# 未命中的路径交给 Hugo 生成的 404.html。
+not_found_handling = "404-page"
+# /about/index.html 以 /about/ 提供，与 Hugo 默认的 URL 风格一致。
+html_handling = "auto-trailing-slash"

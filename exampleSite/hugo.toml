@@ -1,8 +1,8 @@
 # Akura demo site — every display setting lives here, in hugo.toml.
 # Message content stays in Markdown files under content/<folder>/.
 
-# GitHub Pages (project page): https://github.com/akuraito/hugo-theme-akura
-# Change this line if you fork the demo somewhere else.
+# 演示站部署在 Cloudflare Workers 上（见仓库根目录的 wrangler.toml）。
+# baseURL 必须和 Worker 绑定的自定义域名一致，否则 CSS / JS 的绝对路径会指向错误的域名。
 baseURL = 'https://hugo-theme-akura.akurai.to'
 title = 'Akura'
 
