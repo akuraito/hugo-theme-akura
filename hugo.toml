@@ -1,0 +1,19 @@
+# Theme-level defaults. A site's own hugo.toml overrides everything here.
+# All display settings (chats, bottom nav, home, about) are configured in the
+# *site* configuration, see README.md.
+
+[module]
+  [module.hugoVersion]
+    min = '0.158.0'
+
+[params]
+  [params.akura]
+    dateFormat = 'Jan 2'
+    dateLongFormat = 'January 2, 2006'
+    # Messages per page before the thread paginates.
+    pagerSize = 20
+
+  # Conversation background defaults; chats may override them.
+  # [params.thread]
+  #   background = '/images/thread-default.svg'
+  #   background_dark = '/images/thread-default-dark.svg'

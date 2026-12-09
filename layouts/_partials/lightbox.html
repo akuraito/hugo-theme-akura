@@ -1,0 +1,9 @@
+{{- /* Lightbox shell: app.js opens it for gallery images and Markdown images.
+       Hidden by default; without JS the image links open the original file. */ -}}
+<dialog class="lightbox" id="lightbox" aria-label="{{ T "lightbox" }}">
+  <img class="lightbox__image" alt="">
+  <button class="lightbox__close" type="button" data-lightbox-close aria-label="{{ T "lightbox_close" }}">{{ partial "icon" "x" }}</button>
+  <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="{{ T "lightbox_prev" }}">{{ partial "icon" "chevron-left" }}</button>
+  <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="{{ T "lightbox_next" }}">{{ partial "icon" "chevron-right" }}</button>
+  <p class="lightbox__count" aria-hidden="true"></p>
+</dialog>

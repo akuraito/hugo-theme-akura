@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}" dir="{{ or site.Language.Direction "ltr" }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+{{- $view := "article" -}}
+{{- if .IsHome -}}
+  {{- $view = "list" -}}
+{{- else if eq .Kind "section" -}}
+  {{- with partial "chat-entry.html" .Section -}}{{- $view = "chat" -}}{{- else -}}{{- $view = "messages" -}}{{- end -}}
+{{- else if or (eq .Kind "taxonomy") (eq .Kind "term") -}}
+  {{- $view = "messages" -}}
+{{- else if eq .Kind "404" -}}
+  {{- $view = "404" -}}
+{{- else if eq .Layout "about" -}}
+  {{- $view = "about" -}}
+{{- else if eq .Layout "messages" -}}
+  {{- $view = "messages" -}}
+{{- end -}}
+{{- $chatStyle := "" -}}
+{{- if or (eq $view "chat") (eq $view "article") -}}
+  {{- $chatStyle = partial "chat-background.html" . -}}
+{{- end -}}
+<body class="view-{{ $view }}">
+  <div class="app">
+    {{ partial "sidebar.html" . }}
+    <main class="pane{{ if $chatStyle }} pane--chat{{ end }}" id="main"{{ with $chatStyle }} style="{{ . | safeCSS }}"{{ end }}>
+      {{ block "main" . }}{{ end }}
+    </main>
+  </div>
+  {{ partial "lightbox.html" . }}
+  {{ partial "head/js.html" . }}
+</body>
+</html>

@@ -1,0 +1,11 @@
+{{- $styles := slice -}}
+{{- with resources.Get "css/app.css" -}}{{- $styles = $styles | append . -}}{{- end -}}
+{{- with resources.Get "css/chat.css" -}}{{- $styles = $styles | append . -}}{{- end -}}
+{{- with $styles -}}
+  {{- $bundle := . | resources.Concat "css/akura.css" -}}
+  {{- /* Always fingerprint (also in development) so rendered HTML never points at a
+         file that only exists in the server's memory. */ -}}
+  {{- with $bundle | minify | fingerprint -}}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+  {{- end -}}
+{{- end -}}

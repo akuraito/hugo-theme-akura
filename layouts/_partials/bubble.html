@@ -1,0 +1,32 @@
+{{- $page := .page -}}
+{{- $cfg := .cfg -}}
+{{- $time := $page.Date | time.Format "15:04" -}}
+{{- $updated := "" -}}
+{{- with $page.Params.updated -}}{{- $updated = time.AsTime . -}}{{- end -}}
+{{- $showUpdated := false -}}
+{{- with $updated -}}{{- if not (.Equal $page.Date) -}}{{- $showUpdated = true -}}{{- end -}}{{- end -}}
+<article class="bubble-row">
+  {{ partial "avatar.html" (dict "url" $cfg.avatar "size" 30 "alt" $cfg.name) }}
+  <div class="bubble-wrap">
+    <div class="bubble">
+      {{- with $page.Title }}<p class="bubble__title">{{ . }}</p>{{- end -}}
+      {{ partial "message-content.html" (dict "page" $page "summary" true) }}
+      <div class="bubble__foot">
+        {{- with $page.GetTerms "tags" }}
+        <div class="message-tags">
+          {{- range . }}<a class="tag" href="{{ .RelPermalink }}">#{{ .Data.Term }}</a>{{ end -}}
+        </div>
+        {{- end }}
+        <a class="bubble__meta" href="{{ $page.RelPermalink }}" aria-label="{{ printf "%s · %s" $time (T "read_more") }}">
+          {{- if $page.Truncated }}
+          <span class="bubble__leaf" title="{{ T "truncated" }}">{{ partial "icon" "leaf" }}</span>
+          {{- end }}
+          {{- if $showUpdated }}
+          <span class="bubble__pencil" title="{{ T "updated" }}">{{ partial "icon" "pencil" }}</span>
+          {{- end }}
+          <time class="bubble__time" datetime="{{ $page.Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ $time }}</time>
+        </a>
+      </div>
+    </div>
+  </div>
+</article>

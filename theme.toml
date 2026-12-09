@@ -1,0 +1,15 @@
+name = 'Akura'
+license = 'MIT'
+licenselink = 'https://github.com/akuraito/hugo-theme-akura/blob/main/LICENSE'
+description = 'A chat-style Hugo theme: read posts and links as message bubbles in a messenger UI.'
+homepage = 'https://github.com/akuraito/hugo-theme-akura'
+demosite = 'https://hugo-theme-akura.akurai.to'
+
+tags = ['chat', 'blog', 'app', 'responsive', 'dark']
+features = ['chat ui', 'responsive', 'dark mode', 'two column', 'bottom navigation', 'i18n', 'tags', 'image gallery', 'lightbox', 'reply', 'pagination', 'config driven']
+
+min_version = '0.158.0'
+
+[author]
+  name = 'Akura'
+  homepage = 'https://didu.akurai.to/@akura'

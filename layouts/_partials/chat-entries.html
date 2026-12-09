@@ -1,0 +1,12 @@
+{{- /* Returns a slice of {cfg, page} entries for the configured chat list. */ -}}
+{{- $items := slice -}}
+{{- range site.Params.chats -}}
+  {{- $cfg := . -}}
+  {{- $raw := printf "%v" ($cfg.url | default "") -}}
+  {{- $page := "" -}}
+  {{- if not (hasPrefix $raw "http") -}}
+    {{- with $raw -}}{{- $page = site.GetPage (printf "/%s" (strings.Trim . "/")) -}}{{- end -}}
+  {{- end -}}
+  {{- $items = $items | append (dict "cfg" $cfg "page" $page) -}}
+{{- end -}}
+{{- return $items -}}

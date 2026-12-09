@@ -1,0 +1,66 @@
+[chats]
+other = "Chats"
+
+[messages]
+other = "Messages"
+
+[tags]
+other = "Tags"
+
+[account]
+other = "Account"
+
+[back]
+other = "Back"
+
+[back_home]
+other = "Back to home"
+
+[select_chat]
+other = "Pick a conversation"
+[select_chat_hint]
+other = "Choose a chat from the list to read its messages."
+
+[read_more]
+other = "Read more"
+
+[reply_to]
+other = "Replying to"
+
+[truncated]
+other = "Truncated"
+
+[updated]
+other = "Updated"
+
+[prev]
+other = "Newer"
+[next]
+other = "Older"
+[pagination]
+other = "Pagination"
+
+[empty_thread]
+other = "No messages yet."
+[no_chats]
+other = "No chats configured yet."
+
+[not_found_title]
+other = "Page not found"
+[not_found_text]
+other = "This conversation seems to have wandered off."
+
+[navigation]
+other = "Main navigation"
+
+[lightbox]
+other = "Image preview"
+[lightbox_prev]
+other = "Previous image"
+[lightbox_next]
+other = "Next image"
+[lightbox_close]
+other = "Close"
+
+[powered_by]
+other = "Built with Hugo"

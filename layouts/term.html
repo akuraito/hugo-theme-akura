@@ -1,0 +1,17 @@
+{{ define "main" }}
+{{- $size := 20 -}}
+{{- with site.Params.akura -}}{{- with .pagerSize -}}{{- $size = . -}}{{- end -}}{{- end -}}
+{{- $paginator := .Paginate (.Pages.ByDate.Reverse) $size -}}
+{{- $tagsURL := "/tags/" -}}
+{{- with site.GetPage "/tags" -}}{{- $tagsURL = .RelPermalink -}}{{- end -}}
+{{ partial "topbar.html" (dict "back" $tagsURL "title" (printf "#%s" .Data.Term)) }}
+<div class="list-pane">
+  <ul class="rows" role="list">
+    {{- range $paginator.Pages -}}
+      {{ partial "message-row.html" . }}
+    {{- end -}}
+  </ul>
+  {{ partial "pager.html" (dict "p" $paginator "prev" (T "prev") "next" (T "next")) }}
+</div>
+{{ partial "bottom-nav.html" . }}
+{{ end }}

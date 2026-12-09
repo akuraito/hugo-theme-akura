@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{- $home := site.Params.home | default dict -}}
+<div class="empty">
+  {{ partial "icon" "chat" }}
+  <h1>{{ $home.emptyTitle | default (T "select_chat") }}</h1>
+  <p>{{ $home.emptyHint | default (T "select_chat_hint") }}</p>
+</div>
+{{ end }}

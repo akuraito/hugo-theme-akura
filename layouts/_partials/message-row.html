@@ -1,0 +1,21 @@
+{{- $page := . -}}
+{{- $cfg := partial "chat-entry.html" $page.Section -}}
+{{- $dateFormat := "01-02" -}}
+{{- with site.Params.akura -}}{{- with .dateFormat -}}{{- $dateFormat = . -}}{{- end -}}{{- end -}}
+<li class="row">
+  <a class="row__link" href="{{ $page.RelPermalink }}">
+    {{ partial "avatar.html" (dict "url" $cfg.avatar "size" 38 "alt" $cfg.name) }}
+    <span class="row__body">
+      <span class="row__head">
+        <strong>{{ $page.Title }}</strong>
+        <time datetime="{{ $page.Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ $page.Date | time.Format $dateFormat }}</time>
+      </span>
+      <span class="row__sub">{{ $cfg.name | default $page.Section }}</span>
+      {{- with $page.GetTerms "tags" }}
+      <span class="row__tags">
+        {{- range . }}<span class="tag">#{{ .Data.Term }}</span>{{ end -}}
+      </span>
+      {{- end }}
+    </span>
+  </a>
+</li>

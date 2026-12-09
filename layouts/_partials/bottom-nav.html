@@ -1,0 +1,22 @@
+{{- $current := . -}}
+{{- $items := site.Params.bottomNav -}}
+{{- if $items -}}
+<nav class="bottom-nav" style="--nav-count: {{ len $items }};" aria-label="{{ T "navigation" }}">
+  {{- range $items -}}
+  {{- $url := .url | default "/" -}}
+  {{- $active := eq $current.RelPermalink $url -}}
+  {{- if and (not $active) (ne $url "/") (hasPrefix $current.RelPermalink $url) -}}{{- $active = true -}}{{- end -}}
+  {{- if eq $url "/" -}}
+    {{- if or $current.IsHome (and $current.Section (partial "chat-entry.html" $current.Section)) -}}{{- $active = true -}}{{- end -}}
+  {{- end -}}
+  <a class="nav-item{{ if $active }} is-active{{ end }}" href="{{ $url }}"{{ if $active }} aria-current="page"{{ end }}>
+    {{- if .image }}
+    <img class="nav-item__image" src="{{ .image }}" alt="" width="22" height="22" loading="lazy">
+    {{- else }}
+    {{ partial "icon" (.icon | default "dot") }}
+    {{- end }}
+    <span>{{ .label }}</span>
+  </a>
+  {{- end -}}
+</nav>
+{{- end -}}

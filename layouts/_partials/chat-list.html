@@ -1,0 +1,47 @@
+{{- $current := . -}}
+{{- $entries := partial "chat-entries.html" . -}}
+{{- $activeFolder := "" -}}
+{{- if or (eq $current.Kind "section") (eq $current.Kind "page") -}}
+  {{- $activeFolder = $current.Section -}}
+{{- end -}}
+{{- if $entries -}}
+<ul class="chats" role="list">
+  {{- range $entries -}}
+  {{- $cfg := .cfg -}}
+  {{- $page := .page -}}
+  {{- $raw := printf "%v" ($cfg.url | default "") -}}
+  {{- $external := hasPrefix $raw "http" -}}
+  {{- $href := "" -}}
+  {{- if $external -}}
+    {{- $href = $raw -}}
+  {{- else -}}
+    {{- with $page -}}{{- $href = .RelPermalink -}}{{- end -}}
+  {{- end -}}
+  {{- $isActive := and (not $external) $activeFolder (eq $activeFolder (strings.Trim $raw "/")) -}}
+  <li>
+    {{- if $href }}
+    <a class="chat-item{{ if $isActive }} is-active{{ end }}" href="{{ $href }}"{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}{{ if $isActive }} aria-current="page"{{ end }}>
+      {{ partial "avatar.html" (dict "url" $cfg.avatar "size" 44 "alt" $cfg.name) }}
+      <span class="chat-item__body">
+        <span class="chat-item__name">{{ $cfg.name }}</span>
+        <span class="chat-item__sub">
+          <span class="chat-item__desc">{{ $cfg.description }}</span>
+          {{- if $external }}{{ partial "icon" "arrow-up-right" }}{{ end }}
+        </span>
+      </span>
+    </a>
+    {{- else }}
+    <span class="chat-item is-disabled">
+      {{ partial "avatar.html" (dict "url" $cfg.avatar "size" 44 "alt" $cfg.name) }}
+      <span class="chat-item__body">
+        <span class="chat-item__name">{{ $cfg.name }}</span>
+        <span class="chat-item__sub"><span class="chat-item__desc">{{ $cfg.description }}</span></span>
+      </span>
+    </span>
+    {{- end }}
+  </li>
+  {{- end -}}
+</ul>
+{{- else -}}
+<p class="chats__empty">{{ T "no_chats" }}</p>
+{{- end -}}

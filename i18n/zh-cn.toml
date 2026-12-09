@@ -1,0 +1,66 @@
+[chats]
+other = "聊天"
+
+[messages]
+other = "消息"
+
+[tags]
+other = "标签"
+
+[account]
+other = "账户"
+
+[back]
+other = "返回"
+
+[back_home]
+other = "回到首页"
+
+[select_chat]
+other = "选一个聊天"
+[select_chat_hint]
+other = "从列表里挑一个聊天，开始读消息。"
+
+[read_more]
+other = "阅读全文"
+
+[reply_to]
+other = "回复"
+
+[truncated]
+other = "内容已截断"
+
+[updated]
+other = "更新于"
+
+[prev]
+other = "更新"
+[next]
+other = "更早"
+[pagination]
+other = "分页"
+
+[empty_thread]
+other = "还没有消息。"
+[no_chats]
+other = "还没有配置聊天。"
+
+[not_found_title]
+other = "页面不存在"
+[not_found_text]
+other = "这条消息好像走丢了。"
+
+[navigation]
+other = "主导航"
+
+[lightbox]
+other = "图片预览"
+[lightbox_prev]
+other = "上一张"
+[lightbox_next]
+other = "下一张"
+[lightbox_close]
+other = "关闭"
+
+[powered_by]
+other = "由 Hugo 驱动"

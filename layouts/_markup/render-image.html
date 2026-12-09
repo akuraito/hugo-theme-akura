@@ -1,0 +1,29 @@
+{{- /* Markdown images are wrapped in a lightbox link so that inline images
+       behave like gallery images: click to view larger, no scaling gestures.
+       Without JS the link simply opens the original file.
+
+       Bundle-relative destinations are resolved the same way as the `gallery`
+       parameter; only raster resources get width/height (SVG has neither, and
+       asking for it would fail the build). */ -}}
+{{- $page := .Page -}}
+{{- $destination := strings.TrimPrefix "./" .Destination -}}
+{{- $src := $destination -}}
+{{- $resource := false -}}
+{{- if not (or (hasPrefix $destination "http://") (hasPrefix $destination "https://") (hasPrefix $destination "/") (hasPrefix $destination "data:")) -}}
+  {{- with $page.Resources.GetMatch $destination -}}
+    {{- $resource = . -}}
+    {{- $src = .RelPermalink -}}
+  {{- else -}}
+    {{- with resources.Get $destination -}}
+      {{- $resource = . -}}
+      {{- $src = .RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $raster := false -}}
+{{- with $resource -}}
+  {{- if in (slice "png" "jpeg" "jpg" "gif" "webp" "bmp" "tiff" "avif") .MediaType.SubType -}}
+    {{- $raster = true -}}
+  {{- end -}}
+{{- end -}}
+<a class="lightbox-item" href="{{ $src }}" data-lightbox><img src="{{ $src }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $raster }}{{ with $resource.Width }} width="{{ . }}"{{ end }}{{ with $resource.Height }} height="{{ . }}"{{ end }}{{ end }} loading="lazy"></a>

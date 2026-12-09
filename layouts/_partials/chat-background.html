@@ -1,0 +1,15 @@
+{{- /* Returns inline CSS custom properties for the conversation background.
+       Resolution: chat config -> params.thread default -> nothing. */ -}}
+{{- $page := . -}}
+{{- $cfg := partial "chat-entry.html" $page.Section -}}
+{{- $thread := site.Params.thread | default dict -}}
+{{- $light := $cfg.background | default $thread.background -}}
+{{- $dark := $cfg.background_dark | default $thread.background_dark -}}
+{{- $style := "" -}}
+{{- with $light -}}
+  {{- $style = printf "--chat-bg: %s;" (partial "css-background-value.html" .) -}}
+{{- end -}}
+{{- with $dark -}}
+  {{- $style = printf "%s --chat-bg-dark: %s;" $style (partial "css-background-value.html" .) -}}
+{{- end -}}
+{{- return (strings.TrimSpace $style) -}}

@@ -1,0 +1,11 @@
+{{- /* Turns a background setting into a CSS value.
+       Colours/gradients pass through, anything else is treated as an image URL. */ -}}
+{{- $value := printf "%v" . -}}
+{{- $css := $value -}}
+{{- if not (strings.FindRE `^(#|rgb|hsl|linear-gradient|radial-gradient|conic-gradient)` $value 1) -}}
+  {{- if not (or (hasPrefix $value "http") (hasPrefix $value "/") (hasPrefix $value "data:")) -}}
+    {{- $css = $value | relURL -}}
+  {{- end -}}
+  {{- $css = printf "url('%s')" $css -}}
+{{- end -}}
+{{- return $css -}}

@@ -1,0 +1,18 @@
+{{- $home := site.Params.home | default dict -}}
+{{- $title := $home.title | default site.Title -}}
+{{- $subtitle := $home.subtitle | default site.Params.description -}}
+<aside class="sidebar" aria-label="{{ T "chats" }}">
+  <header class="brand">
+    <a class="brand__id" href="{{ site.Home.RelPermalink }}">
+      {{ partial "avatar.html" (dict "url" $home.avatar "size" 38 "alt" $title) }}
+      <span class="brand__text">
+        <strong>{{ $title }}</strong>
+        {{- with $subtitle }}<small>{{ . }}</small>{{- end -}}
+      </span>
+    </a>
+  </header>
+  <div class="chat-list">
+    {{ partial "chat-list.html" . }}
+  </div>
+  {{ partial "bottom-nav.html" . }}
+</aside>

@@ -1,0 +1,99 @@
+# Akura demo site — every display setting lives here, in hugo.toml.
+# Message content stays in Markdown files under content/<folder>/.
+
+# GitHub Pages (project page): https://github.com/akuraito/hugo-theme-akura
+# Change this line if you fork the demo somewhere else.
+baseURL = 'https://hugo-theme-akura.akurai.to'
+title = 'Akura'
+
+# 语言 key：必须全小写、无空格，并且要和 i18n 文件名一致（i18n/zh-cn.toml）。
+# i18n 翻译表就是按这个 key 找的，改成 zh-Hans-CN 会直接构建失败。
+defaultContentLanguage = 'zh-cn'
+# 语言的 BCP-47 标签：只影响 <html lang>、RSS <language>、og:locale 和 Hugo 的 CLDR 本地化
+# （日期 / 数字 / 货币），不写则回退到语言 key。想让 Hugo 自己格式化中文日期可以改成
+# 'zh-Hans-CN'——本主题的日期用的是 params.akura.dateFormat，所以不改也不影响显示。
+locale = 'zh-cn'
+enableRobotsTXT = true
+summaryLength = 60
+
+[params]
+  description = '一个像聊天应用一样的 Hugo 主题'
+
+  # Home / brand
+  [params.home]
+    title = 'Akura'
+    subtitle = '一个像聊天应用一样的 Hugo 主题'
+    avatar = '/images/avatar-akura.svg'
+    emptyTitle = '选一个聊天'
+    emptyHint = '从左侧列表里挑一个聊天，开始读消息。'
+
+  # Dates and pagination
+  [params.akura]
+    dateFormat = '1月2日'
+    dateLongFormat = '2006年1月2日'
+    # 每页消息条数（默认 20）。
+    pagerSize = 20
+
+  # 对话区背景默认值（对话页 + 阅读全文页），可被各聊天的 background 覆盖
+  [params.thread]
+    background = '/images/thread-default.svg'
+    background_dark = '/images/thread-default-dark.svg'
+
+  # About page (content/about/index.md with layout = 'about'; avatar may be empty to hide it)
+  [params.about]
+    name = 'Akura'
+    handle = '@akura@akurai.to'
+    status = 'online'
+    avatar = '/images/avatar-akura.svg'
+    [[params.about.links]]
+      label = 'GitHub'
+      icon = 'link'
+      url = 'https://github.com/akuraito/hugo-theme-akura'
+    [[params.about.links]]
+      label = 'RSS'
+      icon = 'rss'
+      url = '/index.xml'
+
+  # Chat list. `url` is the content folder name (which Hugo also uses as the
+  # link), or an absolute http(s) URL for an external chat.
+  [[params.chats]]
+    name = 'Post'
+    url = 'post'
+    avatar = '/images/avatar-post.svg'
+    description = '长一点的笔记与文章'
+    background = '/images/thread-post.svg'
+    background_dark = '/images/thread-post-dark.svg'
+
+  [[params.chats]]
+    name = 'Notes'
+    url = 'notes'
+    avatar = '/images/avatar-notes.svg'
+    description = '随手记的短消息'
+
+  [[params.chats]]
+    name = 'Hugo 文档'
+    url = 'https://gohugo.io/'
+    avatar = '/images/avatar-hugo.svg'
+    description = '官方站点'
+
+  # Bottom navigation: label, icon and target are all configurable.
+  # Built-in icons: chat user list rss tag link home search bell star heart settings dot
+  [[params.bottomNav]]
+    label = '聊天'
+    icon = 'chat'
+    url = '/'
+  [[params.bottomNav]]
+    label = '账户'
+    icon = 'user'
+    url = '/about/'
+
+[module]
+  [[module.mounts]]
+    source = '../layouts'
+    target = 'layouts'
+  [[module.mounts]]
+    source = '../assets'
+    target = 'assets'
+  [[module.mounts]]
+    source = '../i18n'
+    target = 'i18n'

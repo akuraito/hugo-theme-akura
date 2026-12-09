@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{- $about := site.Params.about | default dict -}}
+{{- $name := $about.name | default site.Title -}}
+{{- $entries := partial "chat-entries.html" . -}}
+{{- $messages := partial "message-pages.html" . -}}
+{{ partial "topbar.html" (dict "title" (T "account")) }}
+<div class="about">
+  <div class="about__card">
+    {{ partial "avatar.html" (dict "url" $about.avatar "size" 88 "alt" $name) }}
+    <h1 class="about__name">{{ $name }}</h1>
+    {{- with $about.handle }}<p class="about__handle">{{ . }}</p>{{- end }}
+    {{- with $about.status }}<p class="about__status">{{ . }}</p>{{- end }}
+    <div class="about__bio prose">{{ .Content }}</div>
+    {{- with $about.links }}
+    <ul class="about__links">
+      {{- range . }}
+      <li>
+        <a href="{{ .url }}"{{ if not (hasPrefix .url "/") }} target="_blank" rel="noopener noreferrer"{{ end }}>
+          {{ partial "icon" (.icon | default "link") }}<span>{{ .label }}</span>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+    <dl class="about__stats">
+      <div><dt>{{ T "chats" }}</dt><dd>{{ len $entries }}</dd></div>
+      <div><dt>{{ T "messages" }}</dt><dd>{{ len $messages }}</dd></div>
+    </dl>
+    <p class="about__note">{{ T "powered_by" }}</p>
+  </div>
+</div>
+{{ partial "bottom-nav.html" . }}
+{{ end }}

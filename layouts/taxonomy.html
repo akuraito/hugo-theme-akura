@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ partial "topbar.html" (dict "back" site.Home.RelPermalink "title" (T "tags")) }}
+<div class="list-pane">
+  <ul class="tag-cloud">
+    {{- range .Pages }}
+    <li><a class="tag" href="{{ .RelPermalink }}">#{{ .Data.Term }}<em>{{ len .Pages }}</em></a></li>
+    {{- end }}
+  </ul>
+</div>
+{{ partial "bottom-nav.html" . }}
+{{ end }}

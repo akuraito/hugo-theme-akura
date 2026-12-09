@@ -1,0 +1,24 @@
+{{- $back := .back -}}
+{{- $historyBack := .historyBack -}}
+{{- $title := .title -}}
+{{- $name := .name -}}
+{{- $status := .status -}}
+{{- $avatar := .avatar -}}
+<header class="topbar">
+  {{- with $back }}
+  <a class="icon-btn topbar__back" href="{{ . }}" aria-label="{{ T "back" }}"{{ if $historyBack }} data-back="{{ . }}"{{ end }}>
+    {{ partial "icon" "chevron-left" }}
+  </a>
+  {{- end }}
+  {{- if $name }}
+  <div class="topbar__id">
+    {{ partial "avatar.html" (dict "url" $avatar "size" 38 "alt" $name) }}
+    <span class="topbar__text">
+      <strong>{{ $name }}</strong>
+      {{- with $status }}<small>{{ . }}</small>{{- end }}
+    </span>
+  </div>
+  {{- else }}
+  <h1 class="topbar__title">{{ $title }}</h1>
+  {{- end }}
+</header>

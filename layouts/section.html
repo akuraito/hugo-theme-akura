@@ -1,0 +1,17 @@
+{{ define "main" }}
+{{- $cfg := partial "chat-entry.html" .Section -}}
+{{- if $cfg }}
+  {{- $name := $cfg.name | default .Title -}}
+  {{ partial "topbar.html" (dict "back" site.Home.RelPermalink "name" $name "status" $cfg.description "avatar" $cfg.avatar) }}
+  {{ partial "thread.html" (dict "page" . "cfg" $cfg) }}
+{{- else }}
+  {{ partial "topbar.html" (dict "back" site.Home.RelPermalink "title" .Title) }}
+  <div class="list-pane">
+    <ul class="rows" role="list">
+      {{- range .Pages }}
+      <li class="row"><a class="row__link" href="{{ .RelPermalink }}"><span class="row__body"><span class="row__head"><strong>{{ .Title }}</strong></span></span></a></li>
+      {{- end }}
+    </ul>
+  </div>
+{{- end }}
+{{ end }}

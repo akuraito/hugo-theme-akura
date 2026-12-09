@@ -1,0 +1,37 @@
+{{- /* Renders the gallery declared in the front matter (`gallery = [...]`).
+
+     Layout is picked from the number of images:
+       - 1 image: a single image, same as the old `image` field;
+       - 2 images: one row of two;
+       - 3, 6, 9: full rows of three;
+       - 4, 7: one wide image (16:9, full row) + full rows of three;
+       - 5, 8: two wide images (16:9, full rows) + full rows of three.
+     At most 9 images are rendered; extra entries are dropped with a warning.
+
+     Every item is a link to the original file so that the lightbox can take
+     over in JS browsers and native image opening works without JS. */ -}}
+{{- $page := . -}}
+{{- $images := $page.Params.gallery -}}
+{{- with $images -}}
+  {{- if not (reflect.IsSlice .) -}}
+    {{- $images = slice . -}}
+  {{- end -}}
+  {{- if gt (len $images) 9 -}}
+    {{- warnf "%s: gallery has %d images, only the first 9 are rendered" $page.RelPermalink (len $images) -}}
+    {{- $images = first 9 $images -}}
+  {{- end -}}
+  {{- $count := len $images -}}
+  {{- $wide := 0 -}}
+  {{- if ge $count 4 -}}
+    {{- $remainder := mod $count 3 -}}
+    {{- if eq $remainder 1 -}}{{- $wide = 1 -}}{{- else if eq $remainder 2 -}}{{- $wide = 2 -}}{{- end -}}
+  {{- end -}}
+<div class="gallery gallery--{{ $count }}" data-lightbox-scope>
+  {{- range $index, $name := $images }}
+  {{- $src := partial "resolve-image.html" (dict "page" $page "name" $name) }}
+  <a class="gallery__item{{ if lt $index $wide }} gallery__item--wide{{ end }}" href="{{ $src }}" data-lightbox>
+    <img src="{{ $src }}" alt="{{ printf "%s · %d/%d" $page.Title (add $index 1) $count }}" loading="lazy">
+  </a>
+  {{- end }}
+</div>
+{{- end -}}

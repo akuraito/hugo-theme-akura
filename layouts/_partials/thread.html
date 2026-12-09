@@ -1,0 +1,42 @@
+{{- $page := .page -}}
+{{- $cfg := .cfg -}}
+{{- $messages := $page.RegularPages.ByDate -}}
+{{- $size := 20 -}}
+{{- with site.Params.akura -}}{{- with .pagerSize -}}{{- $size = . -}}{{- end -}}{{- end -}}
+{{- $longFormat := "2006-01-02" -}}
+{{- with site.Params.akura -}}{{- with .dateLongFormat -}}{{- $longFormat = . -}}{{- end -}}{{- end -}}
+{{- if $messages -}}
+  {{- $newestFirst := $messages.Reverse -}}
+  {{- $paginator := $page.Paginate $newestFirst $size -}}
+  {{- $days := $paginator.Pages.Reverse -}}
+<div class="thread" data-thread data-scroll="bottom">
+  <div class="thread__inner">
+    <span id="top"></span>
+    {{- with $paginator.Next }}
+    <nav class="pager pager--thread" aria-label="{{ T "pagination" }}">
+      <a class="pager__step" href="{{ .URL }}" rel="next">{{ partial "icon" "chevron-up" }}<span>{{ T "next" }}</span></a>
+    </nav>
+    {{- end }}
+    {{- $previousDay := "" -}}
+    {{- range $days -}}
+      {{- $day := .Date.Format "2006-01-02" -}}
+      {{- if ne $day $previousDay }}
+      <div class="day-sep"><span>{{ .Date | time.Format $longFormat }}</span></div>
+      {{- $previousDay = $day -}}
+      {{- end -}}
+      {{- partial "bubble.html" (dict "page" . "cfg" $cfg) -}}
+    {{- end -}}
+    {{- with $paginator.Prev }}
+    <nav class="pager pager--thread" aria-label="{{ T "pagination" }}">
+      <a class="pager__step" href="{{ .URL }}#top" rel="prev"><span>{{ T "prev" }}</span>{{ partial "icon" "chevron-down" }}</a>
+    </nav>
+    {{- end }}
+  </div>
+</div>
+{{- else -}}
+<div class="thread" data-thread>
+  <div class="thread__inner">
+    <p class="thread__empty">{{ T "empty_thread" }}</p>
+  </div>
+</div>
+{{- end -}}

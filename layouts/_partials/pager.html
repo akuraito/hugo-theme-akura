@@ -1,0 +1,14 @@
+{{- $p := .p -}}
+{{- $prevLabel := .prev | default (T "prev") -}}
+{{- $nextLabel := .next | default (T "next") -}}
+{{- $class := .class | default "" -}}
+{{- if and (gt $p.TotalPages 1) (or $p.Prev $p.Next) -}}
+<nav class="pager{{ with $class }} {{ . }}{{ end }}" aria-label="{{ T "pagination" }}">
+  {{- with $p.Prev }}
+  <a class="pager__step" href="{{ .URL }}" rel="prev">{{ partial "icon" "chevron-left" }}<span>{{ $prevLabel }}</span></a>
+  {{- end }}
+  {{- with $p.Next }}
+  <a class="pager__step" href="{{ .URL }}" rel="next"><span>{{ $nextLabel }}</span>{{ partial "icon" "chevron-right" }}</a>
+  {{- end }}
+</nav>
+{{- end -}}

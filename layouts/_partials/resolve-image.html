@@ -1,0 +1,12 @@
+{{- /* Resolves an image reference to a URL.
+     - absolute URLs and site-absolute paths are returned unchanged;
+     - anything else is looked up as a page-bundle resource. */ -}}
+{{- $page := .page -}}
+{{- $name := printf "%v" .name -}}
+{{- $url := $name -}}
+{{- if not (or (hasPrefix $name "http://") (hasPrefix $name "https://") (hasPrefix $name "/") (hasPrefix $name "data:")) -}}
+  {{- with $page.Resources.GetMatch $name -}}
+    {{- $url = .RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

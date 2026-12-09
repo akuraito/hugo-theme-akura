@@ -1,0 +1,13 @@
+{{- /* Returns all message pages that belong to a configured internal chat. */ -}}
+{{- $folders := slice -}}
+{{- range site.Params.chats -}}
+  {{- $raw := printf "%v" (.url | default "") -}}
+  {{- if and $raw (not (hasPrefix $raw "http")) -}}
+    {{- $folders = $folders | append (strings.Trim $raw "/") -}}
+  {{- end -}}
+{{- end -}}
+{{- $pages := site.RegularPages -}}
+{{- if $folders -}}{{- $pages = where $pages "Section" "in" $folders -}}{{- end -}}
+{{- /* The about page itself is a regular page; keep it out of the message count. */ -}}
+{{- $pages = where $pages "Params.layout" "ne" "about" -}}
+{{- return $pages -}}

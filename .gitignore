@@ -1,0 +1,16 @@
+# Hugo build artefacts
+public/
+resources/_gen/
+.hugo_build.lock
+
+# Example site build output
+exampleSite/public/
+exampleSite/resources/
+exampleSite/.hugo_build.lock
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

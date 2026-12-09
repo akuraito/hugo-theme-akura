@@ -1,0 +1,453 @@
+/* ==========================================================================
+   Akura — conversation thread, bubbles, replies, images and link cards
+   ========================================================================== */
+
+.thread {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px 16px 30px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.thread__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 760px;
+  margin: 0 auto;
+  min-height: 100%;
+  justify-content: flex-end;
+}
+
+.thread__empty {
+  padding: 40px 12px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* Day separator ----------------------------------------------------------- */
+.day-sep {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0 2px;
+}
+
+.day-sep span {
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Message row ------------------------------------------------------------- */
+.bubble-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: min(88%, 640px);
+}
+
+.bubble-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.bubble {
+  padding: 10px 14px;
+  border: 1px solid var(--bubble-line);
+  border-radius: 18px 18px 18px 6px;
+  background: var(--bubble);
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+}
+
+.bubble__title {
+  margin-bottom: 2px;
+  font-size: 14.5px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.message-content {
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.message-content > * + * {
+  margin-top: 0.55em;
+}
+
+.message-content p {
+  margin: 0;
+}
+
+.message-content a {
+  color: var(--accent);
+  text-underline-offset: 2px;
+}
+
+.message-content ul,
+.message-content ol {
+  padding-left: 1.15em;
+}
+
+.message-content ul {
+  list-style: disc;
+}
+
+.message-content ol {
+  list-style: decimal;
+}
+
+.message-content code {
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  background: var(--surface-2);
+  font-size: 0.9em;
+}
+
+.message-content pre {
+  padding: 12px 14px;
+  border-radius: 12px;
+  overflow-x: auto;
+  background: #0f1420;
+  color: #e6e9f0;
+  font-size: 12.5px;
+}
+
+.message-content pre code {
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+
+.message-content blockquote {
+  margin-left: 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+/* Reply quote ------------------------------------------------------------- */
+.reply-quote {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-bottom: 8px;
+  padding: 7px 10px;
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.reply-quote__label {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.reply-quote__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.reply-quote__title:hover {
+  color: var(--accent);
+}
+
+.reply-quote__excerpt {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Image gallery ----------------------------------------------------------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 8px;
+}
+
+/* A single image keeps the plain, full-width look. */
+.gallery--1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.gallery--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gallery__item {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: inherit;
+  text-decoration: none;
+  cursor: zoom-in;
+}
+
+.gallery__item img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: filter 0.15s ease;
+}
+
+/* "One big image" rows: 4 and 7 images use one, 5 and 8 use two. */
+.gallery__item--wide {
+  grid-column: 1 / -1;
+}
+
+.gallery__item--wide img {
+  aspect-ratio: 16 / 9;
+}
+
+.gallery--1 .gallery__item img {
+  aspect-ratio: auto;
+  max-height: 320px;
+}
+
+.gallery__item:hover img,
+.lightbox-item:hover img {
+  filter: brightness(0.94);
+}
+
+/* Markdown images (wrapped by the render-image hook) ----------------------- */
+.lightbox-item {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  cursor: zoom-in;
+}
+
+.lightbox-item img {
+  border-radius: 12px;
+  transition: filter 0.15s ease;
+}
+
+/* Lightbox ---------------------------------------------------------------- */
+.lightbox {
+  /* A dialog defaults to `width: fit-content`, which collapses to 0x0 for the
+     grid + centered image combination. Full viewport keeps the image visible. */
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  color: #fff;
+}
+
+.lightbox[open] {
+  display: grid;
+  place-items: center;
+}
+
+.lightbox::backdrop {
+  background: rgba(8, 10, 16, 0.86);
+}
+
+.lightbox__image {
+  display: block;
+  max-width: min(92vw, 1400px);
+  max-height: 86vh;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.lightbox__count {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  margin: 0;
+  transform: translateX(-50%);
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.72);
+  font-variant-numeric: tabular-nums;
+}
+
+.lightbox__nav,
+.lightbox__close {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.lightbox__nav:hover,
+.lightbox__close:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.lightbox__nav[hidden] {
+  display: none;
+}
+
+.lightbox__nav--prev {
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+}
+
+.lightbox__nav--next {
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+}
+
+.lightbox__close {
+  top: 14px;
+  right: 14px;
+}
+
+@media (max-width: 640px) {
+  .lightbox__image {
+    max-width: 94vw;
+    max-height: 76vh;
+  }
+
+  .lightbox__count {
+    bottom: 12px;
+  }
+}
+
+/* External card ----------------------------------------------------------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+
+.card:hover {
+  border-color: var(--accent);
+}
+
+.card__image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.card__meta .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.card__title {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+/* Tags under a message ---------------------------------------------------- */
+.message-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* Message footer (inside the bubble) -------------------------------------- */
+.bubble__foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.bubble__foot .message-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 0;
+  margin-right: auto;
+}
+
+.bubble__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.bubble__meta:hover {
+  color: var(--accent);
+}
+
+.bubble__leaf,
+.bubble__pencil {
+  display: inline-flex;
+  align-items: center;
+}
+
+.bubble__leaf .icon,
+.bubble__pencil .icon {
+  width: 13px;
+  height: 13px;
+}
+
+.bubble__time {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 479px) {
+  .bubble-row {
+    max-width: 92%;
+  }
+
+  .thread {
+    padding-inline: 10px;
+  }
+
+  .bubble {
+    padding: 9px 12px;
+  }
+}

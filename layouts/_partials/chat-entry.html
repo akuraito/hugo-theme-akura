@@ -1,0 +1,9 @@
+{{- /* Returns the chat config entry whose `url` matches a content folder. */ -}}
+{{- $folder := strings.Trim (printf "%v" .) "/" -}}
+{{- $cfg := dict -}}
+{{- range site.Params.chats -}}
+  {{- $entry := . -}}
+  {{- $u := strings.Trim (printf "%v" (.url | default "")) "/" -}}
+  {{- if and $u (not (hasPrefix $u "http")) (eq $u $folder) -}}{{- $cfg = $entry -}}{{- end -}}
+{{- end -}}
+{{- return $cfg -}}

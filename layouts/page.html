@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{- $cfg := partial "chat-entry.html" .Section -}}
+{{- $name := $cfg.name | default .Parent.Title -}}
+{{- $longFormat := "2006-01-02" -}}
+{{- with site.Params.akura -}}{{- with .dateLongFormat -}}{{- $longFormat = . -}}{{- end -}}{{- end -}}
+{{ partial "topbar.html" (dict "back" .Parent.RelPermalink "historyBack" true "name" $name "status" $cfg.description "avatar" $cfg.avatar) }}
+<div class="article">
+  <div class="article__inner">
+    <h1 class="article__title">{{ .Title }}</h1>
+    <p class="article__meta">
+      <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date | time.Format $longFormat }}</time>
+      {{- with $name }}<span>{{ . }}</span>{{- end }}
+    </p>
+    {{ partial "message-content.html" (dict "page" .) }}
+    {{- with .GetTerms "tags" }}
+    <div class="message-tags">
+      {{- range . }}<a class="tag" href="{{ .RelPermalink }}">#{{ .Data.Term }}</a>{{ end -}}
+    </div>
+    {{- end }}
+    <div class="article__footer">
+      <a class="button" href="{{ .Parent.RelPermalink }}" data-back="{{ .Parent.RelPermalink }}">{{ T "back" }}</a>
+    </div>
+  </div>
+</div>
+{{ end }}

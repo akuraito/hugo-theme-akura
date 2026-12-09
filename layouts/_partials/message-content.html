@@ -1,0 +1,31 @@
+{{- $page := .page -}}
+{{- $summaryOnly := .summary | default false -}}
+{{- $reply := "" -}}
+{{- with $page.Params.reply -}}
+  {{- $reply = site.GetPage (printf "/%s/%s" $page.Section .) -}}
+{{- end -}}
+{{- with $reply }}
+<div class="reply-quote">
+  <span class="reply-quote__label">{{ T "reply_to" }}</span>
+  <a class="reply-quote__title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+  <span class="reply-quote__excerpt">{{ .Summary | plainify | strings.TrimSpace | truncate 60 }}</span>
+</div>
+{{- end }}
+{{- $body := $page.Content -}}
+{{- if $summaryOnly -}}{{- $body = $page.Summary -}}{{- end -}}
+{{- with $body }}<div class="message-content" data-lightbox-scope>{{ . }}</div>{{- end }}
+{{ partial "message-gallery.html" $page }}
+{{- with $page.Params.card }}
+<a class="card" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+  {{- $cardImage := $page.Params.card_image -}}
+  {{- with $cardImage }}
+    {{- $src := partial "resolve-image.html" (dict "page" $page "name" .) }}
+  <img class="card__image" src="{{ $src }}" alt="" loading="lazy">
+  {{- end }}
+  <span class="card__meta">
+    <span>{{ (urls.Parse .).Host }}</span>
+    {{ partial "icon" "arrow-up-right" }}
+  </span>
+  <span class="card__title">{{ $page.Params.card_title | default $page.Title }}</span>
+</a>
+{{- end }}
